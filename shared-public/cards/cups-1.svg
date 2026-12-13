@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500">
+<defs>
+<radialGradient id="cups-1-bg" cx="50%" cy="45%" r="70%">
+<stop offset="0" stop-color="#241e35"/><stop offset="0.75" stop-color="#191526"/><stop offset="1" stop-color="#14111b"/>
+</radialGradient>
+<radialGradient id="cups-1-glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#f0d28a" stop-opacity="0.32"/><stop offset="1" stop-color="#f0d28a" stop-opacity="0"/>
+</radialGradient>
+<filter id="cups-1-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="1.5" y="1.5" width="297" height="497" rx="16" fill="url(#cups-1-bg)" stroke="#d9b15f" stroke-width="1.6"/>
+<rect x="9" y="9" width="282" height="482" rx="11" fill="none" stroke="#d9b15f" stroke-width="0.8" opacity="0.85"/>
+<path d="M9 5L13 9L9 13L5 9Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M291 5L295 9L291 13L287 9Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M9 487L13 491L9 495L5 491Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M291 487L295 491L291 495L287 491Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<circle cx="67.2" cy="280.2" r="1" fill="#f0d28a" opacity="0.7"/>
+<circle cx="234.1" cy="171.1" r="0.6" fill="#f0d28a" opacity="0.4"/>
+<circle cx="40.8" cy="250.4" r="0.5" fill="#f0d28a" opacity="0.8"/>
+<circle cx="234.6" cy="119.7" r="1.1" fill="#f0d28a" opacity="0.7"/>
+<circle cx="57" cy="224.1" r="0.6" fill="#f0d28a" opacity="0.8"/>
+<circle cx="39.3" cy="143.1" r="1" fill="#f0d28a" opacity="0.7"/>
+<circle cx="235.9" cy="139.3" r="0.6" fill="#f0d28a" opacity="0.7"/>
+<circle cx="31.4" cy="101" r="0.9" fill="#f0d28a" opacity="0.7"/>
+<circle cx="60.4" cy="85.1" r="0.5" fill="#f0d28a" opacity="0.8"/>
+<circle cx="242.9" cy="242.8" r="0.6" fill="#f0d28a" opacity="0.7"/>
+<circle cx="57.7" cy="274.5" r="1" fill="#f0d28a" opacity="0.7"/>
+<circle cx="236.4" cy="291.2" r="0.7" fill="#f0d28a" opacity="0.6"/>
+<circle cx="266" cy="133.5" r="0.7" fill="#f0d28a" opacity="0.7"/>
+<circle cx="33.7" cy="111.5" r="1" fill="#f0d28a" opacity="0.4"/>
+<circle cx="64.5" cy="145.7" r="0.7" fill="#f0d28a" opacity="0.7"/>
+<circle cx="55.4" cy="299.4" r="1" fill="#f0d28a" opacity="0.7"/>
+<circle cx="266.7" cy="275.6" r="1.2" fill="#f0d28a" opacity="0.4"/>
+<circle cx="43.8" cy="187.3" r="1" fill="#f0d28a" opacity="0.5"/>
+<circle cx="250.7" cy="140.8" r="0.6" fill="#f0d28a" opacity="0.8"/>
+<circle cx="241.5" cy="134.3" r="1" fill="#f0d28a" opacity="0.5"/>
+<circle cx="150" cy="220" r="110" fill="url(#cups-1-glow)" opacity="0.6"/>
+<circle cx="150" cy="220" r="104" fill="none" stroke="#d9b15f" stroke-width="0.6" opacity="0.5" stroke-dasharray="1 4"/>
+<path d="M138 88a16 16 0 1 0 24 0a13 13 0 1 1 -24 0Z" fill="#f0d28a" fill-opacity="0.15" stroke="#f0d28a" stroke-width="1"/>
+<path d="M150 116q5 8 0 12q-5 -4 0 -12Z" fill="#8fc1ac" fill-opacity="0.3" stroke="#8fc1ac" stroke-width="0.9"/>
+<g fill="none" stroke="#ece6d8" stroke-width="1.7" stroke-linejoin="round"><path d="M106 150C106 196 124 222 150 226C176 222 194 196 194 150"/><path d="M150 226V268"/><ellipse cx="150" cy="242" rx="6" ry="3.5"/><path d="M150 268C138 270 124 276 118 286H182C176 276 162 270 150 268Z"/></g>
+<ellipse cx="150" cy="150" rx="44" ry="8" fill="#8fc1ac" fill-opacity="0.15" stroke="#ece6d8" stroke-width="1.7"/>
+<path d="M112 178Q150 192 188 178" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M126 179.7L128.5 182.7L126 185.7L123.5 182.7Z" fill="#d9b15f" opacity="0.8"/>
+<path d="M138 181.8L140.5 184.8L138 187.8L135.5 184.8Z" fill="#d9b15f" opacity="0.8"/>
+<path d="M150 182.5L152.5 185.5L150 188.5L147.5 185.5Z" fill="#d9b15f" opacity="0.8"/>
+<path d="M162 181.8L164.5 184.8L162 187.8L159.5 184.8Z" fill="#d9b15f" opacity="0.8"/>
+<path d="M174 179.7L176.5 182.7L174 185.7L171.5 182.7Z" fill="#d9b15f" opacity="0.8"/>
+<path d="M150 205c-2 -3 -7 -2 -7 2c0 4 7 8 7 8s7 -4 7 -8c0 -4 -5 -5 -7 -2z" fill="#f0d28a" fill-opacity="0.2" stroke="#f0d28a" stroke-width="1"/>
+<path d="M110 152C92 160 88 210 86 340" fill="none" stroke="#8fc1ac" stroke-width="1.1" opacity="0.85"/>
+<path d="M120 156C102 170 100 240 104 342" fill="none" stroke="#8fc1ac" stroke-width="0.7" opacity="0.6"/>
+<path d="M190 152C208 160 212 210 214 340" fill="none" stroke="#8fc1ac" stroke-width="1.1" opacity="0.85"/>
+<path d="M180 156C198 170 200 240 196 342" fill="none" stroke="#8fc1ac" stroke-width="0.7" opacity="0.6"/>
+<ellipse cx="150" cy="352" rx="80" ry="10" fill="none" stroke="#d9b15f" stroke-width="0.9" opacity="1.0"/>
+<ellipse cx="150" cy="352" rx="60" ry="7" fill="none" stroke="#8fc1ac" stroke-width="0.7" opacity="0.75"/>
+<ellipse cx="150" cy="352" rx="40" ry="4.5" fill="none" stroke="#8fc1ac" stroke-width="0.7" opacity="0.5"/>
+<path d="M92 352q-6 -8 0 -16q6 8 0 16Zm0 0q-10 -2 -12 -8q8 0 12 8Zm0 0q10 -2 12 -8q-8 0 -12 8Z" fill="none" stroke="#f0d28a" stroke-width="0.8"/>
+<path d="M208 352q-6 -8 0 -16q6 8 0 16Zm0 0q-10 -2 -12 -8q8 0 12 8Zm0 0q10 -2 12 -8q-8 0 -12 8Z" fill="none" stroke="#f0d28a" stroke-width="0.8"/>
+<path d="M60 378q15 -5 30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.6"/>
+<path d="M60 392q15 -5 30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.4"/>
+<g transform="translate(66 250)"><circle r="14" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/><circle r="11" fill="none" stroke="#d9b15f" stroke-width="0.5" opacity="0.6"/><path d="M0 6.2L6.5 -4.6H-6.5Z" fill="none" stroke="#f0d28a" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g transform="translate(234 250)"><circle r="14" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/><circle r="11" fill="none" stroke="#d9b15f" stroke-width="0.5" opacity="0.6"/><path d="M0 6.2L6.5 -4.6H-6.5Z" fill="none" stroke="#f0d28a" stroke-width="1.3" stroke-linejoin="round"/></g>
+<path d="M24 58H118M182 58H276" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M150 52L155 58L150 64L145 58Z" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<text x="150" y="40" text-anchor="middle" font-family="'Noto Serif Thai', 'Sarabun', serif" font-size="17" fill="#f0d28a" letter-spacing="1">ชุดถ้วย</text>
+<circle cx="38" cy="36" r="1.6" fill="#d9b15f"/><circle cx="262" cy="36" r="1.6" fill="#d9b15f"/>
+<path d="M50 36H112M188 36H250" stroke="#d9b15f" stroke-width="0.6" opacity="0.6"/>
+<path d="M24 420H118M182 420H276" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M150 414L155 420L150 426L145 420Z" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<text x="150" y="456" text-anchor="middle" font-family="'Noto Serif Thai', 'Sarabun', serif" font-size="25" font-weight="700" fill="#ece6d8">เอซถ้วย</text>
+<text x="150" y="477" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif', Georgia, serif" font-size="11.5" fill="#b3a9c4" letter-spacing="3">ACE OF CUPS</text>
+</svg>

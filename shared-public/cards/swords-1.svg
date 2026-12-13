@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500">
+<defs>
+<radialGradient id="swords-1-bg" cx="50%" cy="45%" r="70%">
+<stop offset="0" stop-color="#241e35"/><stop offset="0.75" stop-color="#191526"/><stop offset="1" stop-color="#14111b"/>
+</radialGradient>
+<radialGradient id="swords-1-glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#f0d28a" stop-opacity="0.32"/><stop offset="1" stop-color="#f0d28a" stop-opacity="0"/>
+</radialGradient>
+<filter id="swords-1-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="1.5" y="1.5" width="297" height="497" rx="16" fill="url(#swords-1-bg)" stroke="#d9b15f" stroke-width="1.6"/>
+<rect x="9" y="9" width="282" height="482" rx="11" fill="none" stroke="#d9b15f" stroke-width="0.8" opacity="0.85"/>
+<path d="M9 5L13 9L9 13L5 9Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M291 5L295 9L291 13L287 9Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M9 487L13 491L9 495L5 491Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<path d="M291 487L295 491L291 495L287 491Z" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/>
+<circle cx="86.4" cy="235.7" r="0.6" fill="#f0d28a" opacity="0.8"/>
+<circle cx="83.4" cy="252.3" r="1.2" fill="#f0d28a" opacity="0.5"/>
+<circle cx="266" cy="311.4" r="0.9" fill="#f0d28a" opacity="0.7"/>
+<circle cx="273.2" cy="203.3" r="1.3" fill="#f0d28a" opacity="0.8"/>
+<circle cx="33" cy="155.2" r="0.9" fill="#f0d28a" opacity="0.8"/>
+<circle cx="70.1" cy="273.2" r="0.8" fill="#f0d28a" opacity="0.7"/>
+<circle cx="255.8" cy="321.5" r="0.7" fill="#f0d28a" opacity="0.7"/>
+<circle cx="270.6" cy="342" r="1.2" fill="#f0d28a" opacity="0.8"/>
+<circle cx="270.6" cy="223.2" r="0.5" fill="#f0d28a" opacity="0.6"/>
+<circle cx="264.2" cy="107" r="1.2" fill="#f0d28a" opacity="0.6"/>
+<circle cx="70.3" cy="188.2" r="0.9" fill="#f0d28a" opacity="0.4"/>
+<circle cx="215.2" cy="285" r="1.3" fill="#f0d28a" opacity="0.8"/>
+<circle cx="220.9" cy="399" r="1.2" fill="#f0d28a" opacity="0.7"/>
+<circle cx="227.8" cy="375.4" r="1.2" fill="#f0d28a" opacity="0.8"/>
+<circle cx="32.8" cy="208.8" r="0.6" fill="#f0d28a" opacity="0.6"/>
+<circle cx="238.8" cy="144.2" r="1.1" fill="#f0d28a" opacity="0.6"/>
+<circle cx="78.8" cy="392.9" r="0.5" fill="#f0d28a" opacity="0.6"/>
+<circle cx="269.5" cy="252" r="1.2" fill="#f0d28a" opacity="0.5"/>
+<circle cx="150" cy="210" r="110" fill="url(#swords-1-glow)" opacity="0.6"/>
+<circle cx="150" cy="210" r="104" fill="none" stroke="#d9b15f" stroke-width="0.6" opacity="0.5" stroke-dasharray="1 4"/>
+<path transform="translate(72 140) scale(-1 1)" d="M-30 6C-10 6 10 4 12 -6C13 -14 2 -16 -1 -9C-3 -4 2 -2 5 -4" fill="none" stroke="#b3a9c4" stroke-width="1" opacity="0.7"/>
+<path transform="translate(72 152) scale(-1 1)" d="M-34 2H8" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.5"/>
+<path transform="translate(72 290) scale(-0.8 0.8)" d="M-30 6C-10 6 10 4 12 -6C13 -14 2 -16 -1 -9C-3 -4 2 -2 5 -4" fill="none" stroke="#b3a9c4" stroke-width="1" opacity="0.7"/>
+<path transform="translate(72 302) scale(-0.8 0.8)" d="M-34 2H8" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.5"/>
+<path transform="translate(228 140) scale(1 1)" d="M-30 6C-10 6 10 4 12 -6C13 -14 2 -16 -1 -9C-3 -4 2 -2 5 -4" fill="none" stroke="#b3a9c4" stroke-width="1" opacity="0.7"/>
+<path transform="translate(228 152) scale(1 1)" d="M-34 2H8" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.5"/>
+<path transform="translate(228 290) scale(0.8 0.8)" d="M-30 6C-10 6 10 4 12 -6C13 -14 2 -16 -1 -9C-3 -4 2 -2 5 -4" fill="none" stroke="#b3a9c4" stroke-width="1" opacity="0.7"/>
+<path transform="translate(228 302) scale(0.8 0.8)" d="M-34 2H8" fill="none" stroke="#b3a9c4" stroke-width="0.7" opacity="0.5"/>
+<g transform="translate(0 12)">
+<circle cx="150" cy="130" r="34" fill="none" stroke="#d9b15f" stroke-width="1.4"/>
+<circle cx="150" cy="130" r="29" fill="none" stroke="#d9b15f" stroke-width="0.5" opacity="0.6"/>
+<path d="M188 130L196 130" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M182.9 149L189.8 153" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M169 162.9L173 169.8" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M150 168L150 176" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M131 162.9L127 169.8" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M117.1 149L110.2 153" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M112 130L104 130" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M117.1 111L110.2 107" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M131 97.1L127 90.2" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M150 92L150 84" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M169 97.1L173 90.2" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<path d="M182.9 111L189.8 107" stroke="#d9b15f" stroke-width="0.8" opacity="0.8"/>
+<g fill="#ece6d8" fill-opacity="0.06" stroke="#ece6d8" stroke-width="1.6" stroke-linejoin="round"><path d="M150 76L158 96V300H142V96Z"/></g>
+<path d="M150 82V296" stroke="#d9b15f" stroke-width="0.7"/>
+<g filter="url(#swords-1-soft)"><path d="M150 64V84M140 74H160" stroke="#f0d28a" stroke-width="1.2" stroke-linecap="round"/></g>
+<path d="M112 300H188M112 300l-6 -6M188 300l6 -6M112 300l-6 6M188 300l6 6" fill="none" stroke="#ece6d8" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="150" cy="300" r="5" fill="#191526" stroke="#f0d28a" stroke-width="1.2"/>
+<path d="M146 305V340H154V305" fill="none" stroke="#ece6d8" stroke-width="1.5"/>
+<path d="M146 312L154 308" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M146 320L154 316" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M146 328L154 324" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M146 336L154 332" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M150 342L157 350L150 358L143 350Z" fill="none" stroke="#f0d28a" stroke-width="1.3"/>
+<g transform="translate(92 214) rotate(-20)" fill="none" stroke="#f0d28a" stroke-width="0.9"><path d="M0 -18Q9 -4 0 18Q-9 -4 0 -18Z"/><path d="M0 -14V24"/><path d="M0 -6l5 -4M0 0l6 -4M0 6l5 -4M0 -6l-5 -4M0 0l-6 -4M0 6l-5 -4" opacity="0.7"/></g>
+<g transform="translate(208 214) rotate(20)" fill="none" stroke="#f0d28a" stroke-width="0.9"><path d="M0 -18Q9 -4 0 18Q-9 -4 0 -18Z"/><path d="M0 -14V24"/><path d="M0 -6l5 -4M0 0l6 -4M0 6l5 -4M0 -6l-5 -4M0 0l-6 -4M0 6l-5 -4" opacity="0.7"/></g>
+</g>
+<path d="M120 404L130 386H170L180 404Z" fill="#d9b15f" fill-opacity="0.06" stroke="#d9b15f" stroke-width="1"/>
+<path d="M150 386L146 395L152 404" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<g transform="translate(70 360)"><circle r="14" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/><circle r="11" fill="none" stroke="#d9b15f" stroke-width="0.5" opacity="0.6"/><path d="M0 -6.2L6.5 4.6H-6.5ZM-6.2 0.3H6.2" fill="none" stroke="#f0d28a" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g transform="translate(230 360)"><circle r="14" fill="#191526" stroke="#d9b15f" stroke-width="0.9"/><circle r="11" fill="none" stroke="#d9b15f" stroke-width="0.5" opacity="0.6"/><path d="M0 -6.2L6.5 4.6H-6.5ZM-6.2 0.3H6.2" fill="none" stroke="#f0d28a" stroke-width="1.3" stroke-linejoin="round"/></g>
+<path d="M24 58H118M182 58H276" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M150 52L155 58L150 64L145 58Z" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<text x="150" y="40" text-anchor="middle" font-family="'Noto Serif Thai', 'Sarabun', serif" font-size="17" fill="#f0d28a" letter-spacing="1">ชุดดาบ</text>
+<circle cx="38" cy="36" r="1.6" fill="#d9b15f"/><circle cx="262" cy="36" r="1.6" fill="#d9b15f"/>
+<path d="M50 36H116M184 36H250" stroke="#d9b15f" stroke-width="0.6" opacity="0.6"/>
+<path d="M24 420H118M182 420H276" stroke="#d9b15f" stroke-width="0.8"/>
+<path d="M150 414L155 420L150 426L145 420Z" fill="none" stroke="#d9b15f" stroke-width="0.8"/>
+<text x="150" y="456" text-anchor="middle" font-family="'Noto Serif Thai', 'Sarabun', serif" font-size="25" font-weight="700" fill="#ece6d8">เอซดาบ</text>
+<text x="150" y="477" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif', Georgia, serif" font-size="11.5" fill="#b3a9c4" letter-spacing="3">ACE OF SWORDS</text>
+</svg>

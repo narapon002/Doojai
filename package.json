@@ -1,0 +1,18 @@
+{
+  "name": "doojai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ดูใจ · เว็บดูดวงไพ่รูนทาโร่ (หน้าลูกค้าและหลังบ้าน)",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
+    "build": "npm run build -w apps/web && npm run build -w apps/admin",
+    "build:web": "npm run build -w apps/web",
+    "build:admin": "npm run build -w apps/admin",
+    "preview:web": "npm run preview -w apps/web",
+    "preview:admin": "npm run preview -w apps/admin"
+  },
+  "engines": { "node": ">=18.18" }
+}

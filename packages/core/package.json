@@ -1,0 +1,8 @@
+{
+  "name": "@doojai/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "description": "ข้อมูลไพ่ ตรรกะการดูดวง และชั้นข้อมูล (localStorage / Supabase) ที่ใช้ร่วมกัน"
+}

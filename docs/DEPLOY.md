@@ -16,15 +16,17 @@
 
 แนะนำให้หลังบ้านใช้โดเมนแยก (เช่น `admin.ชื่อเว็บ`) และเปิดการป้องกันเพิ่มของโฮสต์ (เช่น Vercel Password Protection หรือ Cloudflare Access) อีกชั้นหนึ่ง
 
-## GitHub Pages
+## GitHub Pages (ตั้งไว้แล้ว)
 
-ตั้ง `BASE_PATH` ให้ตรงกับชื่อ repo ตอน build เช่น
+ไฟล์ `.github/workflows/deploy-pages.yml` จะ build หน้าลูกค้าและขึ้นเว็บให้ทุกครั้งที่ push เข้า `main`
 
-```bash
-BASE_PATH=/Doojai/ npm run build:web
-```
+1. ตั้งค่าครั้งแรก: GitHub > Settings > Pages > Build and deployment > Source เลือก **GitHub Actions**
+2. ดูความคืบหน้าที่แท็บ Actions เสร็จแล้วเว็บอยู่ที่ `https://narapon002.github.io/Doojai/`
+3. เมื่อพร้อมใช้ Supabase ใส่ค่าที่ Settings > Secrets and variables > Actions > **Variables**: `VITE_DATA_SOURCE=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` แล้วกด Run workflow ใหม่
 
-GitHub Pages ของ repo แบบ private ต้องใช้แพ็กเกจ GitHub ที่รองรับ
+ถ้าเปลี่ยน repo เป็น private ต้องใช้แพ็กเกจ GitHub ที่รองรับ Pages แบบ private (เช่น Pro) ถ้าไม่มี ให้ใช้ Vercel หรือ Netlify แทน
+
+หลังบ้าน (`apps/admin`) ไม่ได้ขึ้น GitHub Pages ด้วย ตั้งใจไว้เพื่อไม่ให้หน้าแอดมินเปิดเป็นสาธารณะ
 
 ## ก่อนเปิดใช้งานจริง
 

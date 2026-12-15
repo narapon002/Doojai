@@ -9,7 +9,7 @@ import { createSupabaseApi } from "./supabase.js";
 
 export function createApi(env) {
   const mode = (env.VITE_DATA_SOURCE || "local").trim();
-  if (mode === "supabase") return createSupabaseApi({ url: env.VITE_SUPABASE_URL, anonKey: env.VITE_SUPABASE_ANON_KEY });
+  if (mode === "supabase") return createSupabaseApi({ url: env.VITE_SUPABASE_URL, anonKey: env.VITE_SUPABASE_ANON_KEY, paymentMode: env.VITE_PAYMENT_MODE, emailVerify: env.VITE_EMAIL_VERIFY });
   return createLocalApi();
 }
 export { store } from "./local.js";

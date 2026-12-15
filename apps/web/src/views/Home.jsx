@@ -1,4 +1,4 @@
-import { FREE_INFO, POS, SPREAD_INFO, PHASES } from "@core";
+import { FREE_INFO, POS, SPREAD_INFO, PHASES, discountPct, validityLabel } from "@core";
 import { useApp } from "../AppContext.jsx";
 import { Btn } from "../components/Common.jsx";
 import { HistoryItem } from "../components/Summary.jsx";
@@ -22,7 +22,16 @@ function PromoCard({ tag, title, desc, cta, onClick }) {
 }
 
 export function Home() {
-  const { go, startFree, startReading, setNav } = useApp();
+  const { go, startFree, startReading, products } = useApp();
+  // ราคาและสิทธิ์ดึงจาก products (โหมด supabase มาจากตาราง products ที่แอดมินแก้ได้)
+  const P = id => products.find(p => p.id === id);
+  const packCard = (id, spread, cta) => {
+    const p = P(id);
+    if (!p) return null;
+    const pct = discountPct(p);
+    return <PromoCard tag={pct ? `ลด ${pct}%` : "ชุดคุ้มค่า"} title={p.name} desc={`${p.price} บาท${p.fullPrice > p.price ? ` จาก ${p.fullPrice} บาท` : ""} · ใช้ได้ ${validityLabel(p.days)}`} cta={cta} onClick={() => startReading(spread)} />;
+  };
+  const month = P("p-month");
   const toHeart = () => go("heart", { heartCtx: null, heartResult: null });
   const toMonth = () => { go("promo"); setTimeout(() => { const el = document.getElementById("pr-month"); if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); } }, 60); };
   return (
@@ -43,9 +52,9 @@ export function Home() {
       <div><h2>โปรโมชั่น</h2><p className="muted">ดูดวงให้คุ้มขึ้น</p></div>
       <div className="promos">
         <PromoCard tag="ฟรีทุกวัน" title="ดูไพ่ 1 ใบ" desc="1 ครั้งทุก 24 ชั่วโมง ไม่ต้องจ่าย" cta="ลองเลย" onClick={() => startFree("one")} />
-        <PromoCard tag="ลด 20%" title="ไพ่ 4 ใบ ชุด 5 ครั้ง" desc="156 บาท จาก 195 บาท · ใช้ได้ 6 เดือน" cta="ดูไพ่ 4 ใบ" onClick={() => startReading("four")} />
-        <PromoCard tag="ลด 20%" title="เซลติกครอส ชุด 5 ครั้ง" desc="276 บาท จาก 345 บาท · ใช้ได้ 6 เดือน" cta="ดูเซลติกครอส" onClick={() => startReading("celtic")} />
-        <PromoCard tag="คุ้มสุดสำหรับคนดูบ่อย" title="สมาชิกรายเดือน 299 บาท" desc="ไพ่ 4 ใบ 12 ครั้ง + เซลติกครอส 4 ครั้งต่อเดือน" cta="ดูรายละเอียด" onClick={toMonth} />
+        {packCard("p-four-5", "four", "ดูไพ่ 4 ใบ")}
+        {packCard("p-cel-5", "celtic", "ดูเซลติกครอส")}
+        {month && <PromoCard tag="คุ้มสุดสำหรับคนดูบ่อย" title={`${month.name} ${month.price} บาท`} desc={`ไพ่ 4 ใบ ${month.four} ครั้ง + เซลติกครอส ${month.celtic} ครั้งต่อ ${validityLabel(month.days)}`} cta="ดูรายละเอียด" onClick={toMonth} />}
       </div>
       <div className="row" style={{ justifyContent: "flex-end", marginTop: -8 }}><Btn className="btn link" onClick={() => go("promo")}>ดูราคาทั้งหมด →</Btn></div>
       <div className="panel heartcall">

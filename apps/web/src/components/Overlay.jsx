@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { fmtDate, fmtDay, discountFor } from "@core";
+import { fmtDate, fmtDay, discountFor, validityLabel } from "@core";
 import { useApp, api } from "../AppContext.jsx";
 import { Btn } from "./Common.jsx";
 import AuthBox from "./AuthBox.jsx";
@@ -13,9 +13,15 @@ export default function OverlayHost() {
     const f = scrim.current.querySelector("input,button");
     if (f) f.focus();
   }, [overlay && overlay.type]);
+  // Esc ปิดหน้าต่างได้เสมอ แม้โฟกัสหลุดไปที่ body
+  useEffect(() => {
+    if (!overlay) return undefined;
+    const esc = e => { if (e.key === "Escape") { e.preventDefault(); closeOverlay(); } };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [overlay, closeOverlay]);
   if (!overlay) return null;
   const onKey = e => {
-    if (e.key === "Escape") { e.preventDefault(); closeOverlay(); return; }
     if (e.key !== "Tab") return;
     const f = [...scrim.current.querySelectorAll("button,input,a[href]")].filter(x => !x.disabled);
     if (!f.length) return;
@@ -46,15 +52,17 @@ function ConfirmRestart({ spread, opt }) {
 
 function FakeQr() {
   return (
-    <div className="qr" aria-label="ตัวอย่าง QR พร้อมเพย์ ไม่ใช่ QR จริง" role="img">
-      {Array.from({ length: 121 }, (_, i) => {
-        const x = i % 11, y = (i / 11) | 0;
-        const fin = (a, b) => x >= a && x < a + 3 && y >= b && y < b + 3;
-        const on = fin(0, 0) || fin(8, 0) || fin(0, 8) ? !(x % 8 === 1 && y % 8 === 1) : ((x * 7919 + y * 104729 + x * y * 31) % 11) < 5;
-        return <i key={i} className={on ? "on" : ""} />;
-      })}
-      <span>ตัวอย่าง</span>
-    </div>
+    <figure className="qr-wrap">
+      <div className="qr" aria-label="ตัวอย่าง QR พร้อมเพย์ ไม่ใช่ QR จริง" role="img">
+        {Array.from({ length: 121 }, (_, i) => {
+          const x = i % 11, y = (i / 11) | 0;
+          const fin = (a, b) => x >= a && x < a + 3 && y >= b && y < b + 3;
+          const on = fin(0, 0) || fin(8, 0) || fin(0, 8) ? !(x % 8 === 1 && y % 8 === 1) : ((x * 7919 + y * 104729 + x * y * 31) % 11) < 5;
+          return <i key={i} className={on ? "on" : ""} />;
+        })}
+      </div>
+      <figcaption aria-hidden="true">ตัวอย่าง</figcaption>
+    </figure>
   );
 }
 
@@ -70,6 +78,13 @@ function Checkout({ pid }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [pack, setPack] = useState(null);
+  const headRef = useRef(null);
+  const firstStep = useRef(true);
+  // เปลี่ยนขั้น (เช่น ล็อกอินเสร็จ) ย้ายโฟกัสไปหัวข้อ ไม่ให้หลุดไป body
+  useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; return; }
+    if (headRef.current) headRef.current.focus();
+  }, [step]);
   if (!P) return null;
   const disc = discountFor(promo, P.price), total = P.price - disc;
   const demo = api.checkout.demo;
@@ -96,7 +111,7 @@ function Checkout({ pid }) {
     <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
       <div>
         <p className="small muted" style={{ margin: 0 }}>{step === "info" ? "ขั้นที่ 1 จาก 2 · บัญชีผู้ใช้" : step === "pay" ? (fromInfo ? "ขั้นที่ 2 จาก 2 · ชำระเงิน" : "ชำระเงิน") : "เรียบร้อย"}</p>
-        <h3 id="co-h" style={{ margin: "2px 0 0" }}>{step === "done" ? "ซื้อแพ็กเกจสำเร็จ" : P.name}</h3>
+        <h3 id="co-h" ref={headRef} tabIndex={-1} style={{ margin: "2px 0 0" }}>{step === "done" ? "ซื้อแพ็กเกจสำเร็จ" : P.name}</h3>
       </div>
       <Btn className="btn link" onClick={closeOverlay} aria-label="ปิด">✕</Btn>
     </div>
@@ -108,7 +123,7 @@ function Checkout({ pid }) {
     <div className="panel sheet checkout" role="dialog" aria-modal="true" aria-labelledby="co-h">
       {head}
       {step === "info" && (
-        <AuthBox intro="สมัครหรือเข้าสู่ระบบก่อน เพื่อผูกสิทธิ์ที่ซื้อกับบัญชีของคุณ" onDone={() => { setFromInfo(true); setStep("pay"); }} />
+        <AuthBox resume={{ pid, pendingStart: nav.pendingStart, promoNotice: nav.promoNotice }} intro="สมัครหรือเข้าสู่ระบบก่อน เพื่อผูกสิทธิ์ที่ซื้อกับบัญชีของคุณ" onDone={() => { setFromInfo(true); setStep("pay"); }} />
       )}
       {step === "pay" && (
         <div>
@@ -118,7 +133,7 @@ function Checkout({ pid }) {
             {promo && <div className="co-line"><span>โค้ด {promo.code} ({promo.type === "amount" ? `−${promo.value} บาท` : `−${promo.value}%`})</span><span>−{disc} บาท</span></div>}
             <div className="co-line total"><span>ยอดชำระ</span><span>{total} บาท</span></div>
             <p className="small muted" style={{ margin: "6px 0 0" }}>
-              ได้สิทธิ์ {[P.four ? `ไพ่ 4 ใบ ${P.four} ครั้ง` : "", P.celtic ? `เซลติกครอส ${P.celtic} ครั้ง` : ""].filter(Boolean).join(" + ")} · ใช้ได้ {P.days === 30 ? "30 วัน" : P.days === 180 ? "6 เดือน" : `${P.days} วัน`}
+              ได้สิทธิ์ {[P.four ? `ไพ่ 4 ใบ ${P.four} ครั้ง` : "", P.celtic ? `เซลติกครอส ${P.celtic} ครั้ง` : ""].filter(Boolean).join(" + ")} · ใช้ได้ {validityLabel(P.days)}
             </p>
           </div>
           <label htmlFor="co-code">โค้ดส่วนลด (ถ้ามี)</label>

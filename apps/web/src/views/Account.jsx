@@ -1,22 +1,40 @@
-import { fmtDate } from "@core";
+import { fmtDate, packStatus, sortPacks } from "@core";
 import { useApp, api } from "../AppContext.jsx";
 import { Btn, ConfirmButton } from "../components/Common.jsx";
 import AuthBox from "../components/AuthBox.jsx";
 
+const ST = { active: "ใช้ได้", used: "ใช้ครบแล้ว", expired: "หมดอายุ", revoked: "ยกเลิกแล้ว" };
+const daysLeft = iso => Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 864e5));
+
+function PackItem({ k }) {
+  const st = packStatus(k);
+  const quota = [k.four ? `ไพ่ 4 ใบ เหลือ ${k.four - k.usedFour}/${k.four}` : "", k.celtic ? `เซลติกครอส เหลือ ${k.celtic - k.usedCeltic}/${k.celtic}` : ""].filter(Boolean).join(" · ");
+  return (
+    <li className={"pk " + st}>
+      <div className="pk-top"><b>{k.name}</b><span className={"pk-st " + st}>{ST[st]}</span></div>
+      <div className="small muted">{quota}</div>
+      <div className="small muted">
+        {st === "active" ? `ใช้ได้ถึง ${fmtDate(k.expire)} (อีก ${daysLeft(k.expire)} วัน)`
+          : st === "expired" ? `หมดอายุเมื่อ ${fmtDate(k.expire)}`
+            : st === "used" ? `ซื้อเมื่อ ${fmtDate(k.start)}` : `ซื้อเมื่อ ${fmtDate(k.start)}`}
+      </div>
+    </li>
+  );
+}
+
 function Packs() {
   const { ent, credit, go } = useApp();
+  const list = sortPacks(ent.packs);
+  const nAct = list.filter(k => packStatus(k) === "active").length;
   return (
     <div style={{ marginTop: 12, borderTop: "1px solid var(--line)", paddingTop: 12 }}>
       <h3>แพ็กเกจของฉัน</h3>
       <p>สิทธิ์คงเหลือ: ไพ่ 4 ใบ {credit("four")} ครั้ง · เซลติกครอส {credit("celtic")} ครั้ง</p>
-      {ent.packs.length ? (
-        <ul className="small muted" style={{ paddingLeft: 18 }}>
-          {ent.packs.slice().reverse().map(k => (
-            <li key={k.id}>
-              {k.name} · {k.revoked ? "ยกเลิกแล้ว" : new Date(k.expire) <= new Date() ? "หมดอายุแล้ว" : "ใช้ได้ถึง " + fmtDate(k.expire)} · {[k.four ? `ไพ่ 4 ใบเหลือ ${k.four - k.usedFour} จาก ${k.four} ครั้ง` : "", k.celtic ? `เซลติกครอสเหลือ ${k.celtic - k.usedCeltic} จาก ${k.celtic} ครั้ง` : ""].filter(Boolean).join(", ")}
-            </li>
-          ))}
-        </ul>
+      {list.length ? (
+        <>
+          {nAct > 0 && <p className="small muted" style={{ margin: "0 0 6px" }}>ระบบใช้สิทธิ์จากแพ็กเกจที่ใกล้หมดอายุก่อน</p>}
+          <ul className="pklist">{list.map(k => <PackItem key={k.id} k={k} />)}</ul>
+        </>
       ) : <p className="small muted">ยังไม่มีแพ็กเกจ</p>}
       {ent.payments.length > 0 && (
         <details><summary className="small">ประวัติการชำระเงิน ({ent.payments.length})</summary>
@@ -44,8 +62,8 @@ export default function Account() {
             ))}
           </div>
           {tab === "login"
-            ? <AuthBox key="login" onDone={afterLogin} intro="ใช้บัญชี Google หรืออีเมลที่สมัครไว้ เพื่อดูสิทธิ์ที่ซื้อและประวัติการดูดวง" />
-            : <AuthBox key="signup" onDone={afterLogin} startMode="signup" />}
+            ? <AuthBox key="login" onDone={afterLogin} resume={{ returnTo: nav.returnTo }} intro="ใช้บัญชี Google หรืออีเมลที่สมัครไว้ เพื่อดูสิทธิ์ที่ซื้อและประวัติการดูดวง" />
+            : <AuthBox key="signup" onDone={afterLogin} resume={{ returnTo: nav.returnTo }} startMode="signup" />}
         </div>
       </>
     );

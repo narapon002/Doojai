@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { discountPct, validityLabel } from "@core";
 import { useApp, api } from "../AppContext.jsx";
 import { Btn } from "../components/Common.jsx";
 
@@ -36,13 +37,13 @@ export default function Promo() {
       <h3 className="sec">โปรโมชั่น</h3>
       <div className="pgrid">
         <PriceCard name="ไพ่ 4 ใบ" price={baht(P("p-four-1").price)} per="ต่อครั้ง" feats={["ภาพรวม ความรู้สึก การตอบสนอง และผลหลังเรื่องจบ", "สรุปผลโยงกับคำถาม"]} cta="ซื้อ 1 ครั้ง" onClick={() => buy("p-four-1")} />
-        <PriceCard tag="ลด 20%" hot name="ไพ่ 4 ใบ · ชุด 5 ครั้ง" price={baht(P("p-four-5").price)} full={baht(P("p-four-5").fullPrice)} per={per("p-four-5", 5)} feats={["ดูไพ่ 4 ใบได้ 5 ครั้ง", "ใช้ได้ภายใน 6 เดือน", "บันทึกผลไว้ดูย้อนหลังได้"]} cta="ซื้อแพ็กเกจนี้" onClick={() => buy("p-four-5")} />
+        <PriceCard tag={`ลด ${discountPct(P("p-four-5"))}%`} hot name="ไพ่ 4 ใบ · ชุด 5 ครั้ง" price={baht(P("p-four-5").price)} full={baht(P("p-four-5").fullPrice)} per={per("p-four-5", 5)} feats={["ดูไพ่ 4 ใบได้ 5 ครั้ง", `ใช้ได้ภายใน ${validityLabel(P("p-four-5").days)}`, "บันทึกผลไว้ดูย้อนหลังได้"]} cta="ซื้อแพ็กเกจนี้" onClick={() => buy("p-four-5")} />
         <PriceCard name="เซลติกครอส 10 ใบ" price={baht(P("p-cel-1").price)} per="ต่อครั้ง" feats={["อ่านละเอียด 10 ตำแหน่ง", "รวมไพ่ตัวแทนเจ้าชะตา"]} cta="ซื้อ 1 ครั้ง" onClick={() => buy("p-cel-1")} />
-        <PriceCard tag="ลด 20%" hot name="เซลติกครอส · ชุด 5 ครั้ง" price={baht(P("p-cel-5").price)} full={baht(P("p-cel-5").fullPrice)} per={per("p-cel-5", 5)} feats={["ดูเซลติกครอส 10 ใบได้ 5 ครั้ง", "รวมไพ่ตัวแทนเจ้าชะตา", "ใช้ได้ภายใน 6 เดือน"]} cta="ซื้อแพ็กเกจนี้" onClick={() => buy("p-cel-5")} />
+        <PriceCard tag={`ลด ${discountPct(P("p-cel-5"))}%`} hot name="เซลติกครอส · ชุด 5 ครั้ง" price={baht(P("p-cel-5").price)} full={baht(P("p-cel-5").fullPrice)} per={per("p-cel-5", 5)} feats={["ดูเซลติกครอส 10 ใบได้ 5 ครั้ง", "รวมไพ่ตัวแทนเจ้าชะตา", `ใช้ได้ภายใน ${validityLabel(P("p-cel-5").days)}`]} cta="ซื้อแพ็กเกจนี้" onClick={() => buy("p-cel-5")} />
       </div>
       <h3 className="sec">สมาชิกรายเดือน</h3>
       <div className="pgrid two">
-        <PriceCard id="pr-month" tag="คุ้มสุดสำหรับคนดูบ่อย" hot name="สมาชิกรายเดือน" price={baht(P("p-month").price)} per="ต่อเดือน" feats={["ไพ่ 4 ใบ 12 ครั้งต่อเดือน", "เซลติกครอส 4 ครั้งต่อเดือน", "รวม 16 ครั้ง ตกครั้งละราว 19 บาท"]} cta="สมัครรายเดือน" onClick={() => buy("p-month")} />
+        <PriceCard id="pr-month" tag="คุ้มสุดสำหรับคนดูบ่อย" hot name="สมาชิกรายเดือน" price={baht(P("p-month").price)} per="ต่อเดือน" feats={[`ไพ่ 4 ใบ ${P("p-month").four} ครั้งต่อเดือน`, `เซลติกครอส ${P("p-month").celtic} ครั้งต่อเดือน`, `รวม ${P("p-month").four + P("p-month").celtic} ครั้ง ตกครั้งละราว ${Math.round(P("p-month").price / (P("p-month").four + P("p-month").celtic))} บาท`]} cta="สมัครรายเดือน" onClick={() => buy("p-month")} />
       </div>
       <div className="panel"><h3>เงื่อนไข</h3>
         <ul className="pfeat">

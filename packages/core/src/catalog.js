@@ -27,3 +27,26 @@ export function livePacks(packs, spread) {
   return packs.filter(k => isLivePack(k) && packLeft(k, spread) > 0).sort((a, b) => a.expire.localeCompare(b.expire));
 }
 export const creditsOf = (packs, spread) => livePacks(packs, spread).reduce((n, k) => n + packLeft(k, spread), 0);
+
+/** ข้อความระยะเวลาใช้งานของสินค้า */
+export const validityLabel = days => (days === 30 ? "30 วัน" : days === 180 ? "6 เดือน" : days % 30 === 0 ? `${days / 30} เดือน` : `${days} วัน`);
+/** เปอร์เซ็นต์ที่ลดจากราคาเต็ม (ปัดเป็นจำนวนเต็ม) */
+export const discountPct = p => (p && p.fullPrice > p.price ? Math.round((1 - p.price / p.fullPrice) * 100) : 0);
+
+/**
+ * สถานะแพ็กเกจสำหรับแสดงผล: active | used | expired | revoked
+ * เรียง: ที่ยังใช้ได้ก่อน (หมดอายุใกล้สุดก่อน) แล้วตามด้วยที่ใช้ไม่ได้แล้ว (ล่าสุดก่อน)
+ */
+export function packStatus(k, now = new Date()) {
+  if (k.revoked) return "revoked";
+  if (new Date(k.expire) <= now) return "expired";
+  if (packLeft(k, "four") <= 0 && packLeft(k, "celtic") <= 0) return "used";
+  return "active";
+}
+export function sortPacks(packs, now = new Date()) {
+  const act = [], old = [];
+  packs.forEach(k => (packStatus(k, now) === "active" ? act : old).push(k));
+  act.sort((a, b) => a.expire.localeCompare(b.expire));
+  old.sort((a, b) => b.expire.localeCompare(a.expire));
+  return [...act, ...old];
+}
